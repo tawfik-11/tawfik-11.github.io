@@ -23,7 +23,8 @@ html[lang="en"] body[data-world="visuals"] { --font: "Nunito Sans", system-ui, s
 
 /* pill buttons instead of the pixel corners */
 [data-world="visuals"] .btn { clip-path: none; border-radius: 999px; padding-inline: var(--s-8); font-weight: 700; }
-[data-world="visuals"] .scene img { image-rendering: auto; }
+[data-world="visuals"] .scene { max-width: 30rem; justify-self: center; }
+[data-world="visuals"] .scene img { image-rendering: auto; border-radius: calc(var(--radius) * 1.5); }
 [data-world="visuals"] .hero h1 { font-size: clamp(2.25rem, 4.6vw, 3.75rem); font-weight: 800; line-height: 1.25; }
 [data-world="visuals"] .section-head h2, [data-world="visuals"] .contact h2 { font-weight: 800; }
 
