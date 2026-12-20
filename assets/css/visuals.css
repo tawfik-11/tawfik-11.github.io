@@ -115,6 +115,7 @@ html[lang="en"] body[data-world="visuals"] { --font: "Nunito Sans", system-ui, s
 /* ---------- posters: a tall film poster beside square-ish social posters ---------- */
 .posters { grid-template-columns: 1.3fr 1fr 1fr 1fr; align-items: start; }
 .thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 44rem; }
+.posters + .thumbs { margin-top: var(--s-4); } /* one group with the posters above */
 @media (max-width: 900px) {
   .posters { grid-template-columns: 1fr 1fr; }
   .posters li:first-child { grid-column: 1 / -1; }

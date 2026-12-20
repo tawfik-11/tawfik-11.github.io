@@ -32,7 +32,9 @@ body[data-world="agents"] {
   content: ""; position: absolute; inset-inline: 1.5rem; top: 1.375rem; height: 4px;
   background: repeating-linear-gradient(90deg, var(--violet) 0 12px, transparent 12px 18px);
   opacity: .55;
+  transform: scaleX(var(--belt, 1)); transform-origin: left center; /* --belt runs 0 to 1 in agents.js */
 }
+[dir="rtl"] .belt::before { transform-origin: right center; }
 .station { position: relative; counter-increment: station; }
 .station .num {
   position: relative; display: grid; place-items: center;
