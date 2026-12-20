@@ -81,3 +81,21 @@ body[data-world="visuals"] {
   .rules { grid-template-columns: 1fr; }
   [data-world="visuals"] .contact { padding: var(--s-8) var(--s-4); }
 }
+
+/* ---------- motion (visuals.js) ---------- */
+[data-world="visuals"] .word { display: inline-block; }
+.piece-body, .posts { perspective: 1200px; }
+
+/* a video piece, ready for Tawfik's videos:
+   <figure class="reel"><video src poster muted loop playsinline preload="metadata"></video>
+   <button class="sound" type="button" aria-pressed="false" data-on="شغّل بالصوت" data-off="اكتم الصوت">شغّل بالصوت</button>
+   <figcaption>...</figcaption></figure> */
+.reel { position: relative; margin: 0; }
+.reel video { display: block; width: 100%; height: auto; border-radius: 12px; background: var(--navy); box-shadow: 0 0 0 1px var(--rule); }
+.reel .sound {
+  position: absolute; inset-block-start: var(--s-3); inset-inline-end: var(--s-3);
+  font: 700 var(--t-sm)/1 var(--font); color: var(--navy); background: var(--orange);
+  border: 0; border-radius: 999px; padding: var(--s-2) var(--s-4); cursor: pointer;
+}
+.reel .sound[aria-pressed="true"] { background: var(--off); }
+.reel figcaption { font-size: var(--t-sm); color: var(--ink-dim); margin-top: var(--s-2); }
