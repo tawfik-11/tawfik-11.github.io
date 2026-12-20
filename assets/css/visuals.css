@@ -128,3 +128,14 @@ html[lang="en"] body[data-world="visuals"] { --font: "Nunito Sans", system-ui, s
 /* round contact icons, like the brand's pill buttons */
 [data-world="visuals"] .reach-icons a, [data-world="visuals"] .lang { border-radius: 999px; }
 [data-world="visuals"] .reach-icons a { border-color: var(--rule); }
+
+/* ---------- two small cards floating around the hero avatar: this world is about images and videos ---------- */
+/* placed by physical sides on purpose: they sit on empty parts of the picture, which doesn't flip with the language */
+.scene .float-card {
+  position: absolute; width: 22%; padding: 6px; background: var(--white); border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(19, 27, 43, .16); animation: float-card 5s ease-in-out infinite;
+}
+.scene .float-card svg { display: block; width: 100%; height: auto; }
+.scene .float-card.photo { left: 5%; top: 7%; rotate: -8deg; }
+.scene .float-card.video { right: 4%; top: 58%; rotate: 7deg; animation-delay: -2.5s; }
+@keyframes float-card { 50% { translate: 0 -10px; } }
