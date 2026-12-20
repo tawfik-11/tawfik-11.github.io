@@ -40,79 +40,34 @@ body[data-world="web"] {
 .section-head h2 { font-size: var(--t-2xl); }
 .section-head p { color: var(--ink-dim); }
 
-/* ---------- projects wheel ----------
-   Screenshots sit on a big wheel whose centre is off-screen on the end side.
-   Scrolling turns it (JS sets --rot); a chalk protractor turns with it. */
-.works {
-  --step: 22deg;
-  --gutter: 7vw;
-  --card-w: clamp(260px, 31vw, 470px);
-  --card-h: calc(var(--card-w) * .625 + 22px);
-  --R: calc(var(--card-h) * 2.75);
-  --rot: 0deg;
-  position: relative;
-  height: calc(100vh + (var(--n) - 1) * 50vh);
-  margin-block: var(--s-8);
+/* ---------- project sheets: each project drawn as a blueprint sheet ---------- */
+.sheets { display: grid; gap: var(--s-12); }
+.sheet {
+  border: 2px solid var(--chalk);
+  background: rgba(11, 42, 92, .55);
+  display: grid; grid-template-columns: 1.35fr 1fr;
 }
-.works-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-
-.wheel { position: absolute; top: 50%; left: calc(var(--gutter) - var(--R)); width: 0; height: 0; }
-[dir="ltr"] .wheel { left: auto; right: calc(var(--gutter) - var(--R)); transform: scaleX(-1); }
-[dir="ltr"] .card img, [dir="ltr"] .card .bar { transform: scaleX(-1); }
-
-.card {
-  position: absolute; left: 0; top: 0; margin: 0; width: var(--card-w);
-  transform-origin: 0 0;
-  transform: rotate(calc(var(--i) * var(--step) - var(--rot))) translate(var(--R), -50%);
-  border: 2px solid var(--chalk); background: var(--bp-deep);
-  opacity: .45; transition: opacity .3s var(--ease);
+.sheet .drawing { padding: var(--s-8); border-inline-end: 2px solid var(--chalk); }
+.dimension {
+  display: flex; align-items: center; gap: var(--s-2);
+  font-size: var(--t-sm); color: var(--chalk-dim); margin-bottom: var(--s-3);
 }
-.card.is-active { opacity: 1; box-shadow: 0 0 0 6px rgba(255, 201, 64, .25); border-color: var(--marker); }
-.card .bar { display: flex; gap: 5px; padding: 6px 8px; border-bottom: 2px solid inherit; border-bottom-color: inherit; }
-.card .bar i { width: 7px; height: 7px; background: var(--chalk); opacity: .6; }
-.card .bar i:first-child { background: var(--marker); opacity: 1; }
-.card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.dimension::before, .dimension::after { content: ""; flex: 1; height: 1px; background: var(--chalk-dim); }
+.browser { border: 2px solid var(--chalk); background: var(--bp-deep); }
+.browser .bar { display: flex; gap: 6px; padding: 8px 10px; border-bottom: 2px solid var(--chalk); }
+.browser .bar i { width: 8px; height: 8px; background: var(--chalk); opacity: .6; }
+.browser .bar i:first-child { background: var(--marker); opacity: 1; }
+.browser img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 
-/* protractor ring: fine ticks every 3°, long ticks every 15° */
-.dial {
-  --d: calc((var(--R) - 28px) * 2);
-  position: absolute; width: var(--d); height: var(--d);
-  left: calc(var(--d) / -2); top: calc(var(--d) / -2);
-  border-radius: 50%;
-  transform: rotate(calc(var(--rot) * -1));
-  background:
-    repeating-conic-gradient(from -.15deg, var(--chalk) 0 .3deg, transparent .3deg 15deg),
-    repeating-conic-gradient(from -.08deg, rgba(238, 244, 252, .55) 0 .16deg, transparent .16deg 3deg);
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 26px), #000 calc(100% - 26px) calc(100% - 2px), transparent 100%),
-    radial-gradient(farthest-side, transparent calc(100% - 12px), #000 calc(100% - 12px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 26px), #000 calc(100% - 26px) calc(100% - 2px), transparent 100%),
-    radial-gradient(farthest-side, transparent calc(100% - 12px), #000 calc(100% - 12px));
-}
-.dial::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--chalk); }
-.pointer {
-  position: absolute; top: -9px; left: calc(var(--R) - 46px);
-  width: 0; height: 0; border-block: 9px solid transparent; border-left: 14px solid var(--marker);
-}
-
-.works-layout { position: relative; height: 100%; display: flex; align-items: center; }
-.works-info { width: min(34rem, 100% - var(--card-w) - 6vw); }
-.works-info h2 { font-size: var(--t-2xl); margin-bottom: var(--s-6); }
-.project h3 { font-size: var(--t-xl); }
-.project p { margin-top: var(--s-4); color: var(--ink-dim); }
-.project p strong { color: var(--ink); font-weight: 500; }
-.project .title-block { margin-block: var(--s-6); border: 2px solid var(--chalk); }
-.js .project:not(.is-active) { display: none; }
-.js .project.is-active { animation: swap .35s var(--ease); }
-@keyframes swap { from { opacity: 0; transform: translateY(8px); } }
-.has-gsap .project.is-active { animation: none; }
-.project-box { position: relative; }
-.project h3 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-block: .08em; }
-.project h3 .w > span { display: inline-block; }
-.wipe { position: absolute; inset: -.75rem -1rem; background: var(--marker); transform: scaleX(0); pointer-events: none; z-index: 1; }
-.works-hint { margin-top: var(--s-8); font-size: var(--t-sm); color: var(--ink-dim); }
+.sheet .notes { display: flex; flex-direction: column; }
+.sheet .notes .body { padding: var(--s-8); flex: 1; }
+.sheet h3 { font-size: var(--t-xl); }
+.sheet .body p { margin-top: var(--s-4); color: var(--ink-dim); }
+.sheet .body p strong { color: var(--ink); font-weight: 500; }
+.sheet .links { display: flex; flex-wrap: wrap; gap: var(--s-4); margin-top: var(--s-6); }
 
 /* architectural title block: real facts about the project */
-.title-block { display: grid; grid-template-columns: 1fr 1fr; margin: 0; }
+.title-block { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--chalk); margin: 0; }
 .title-block div { padding: var(--s-3) var(--s-4); border-inline-end: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
 .title-block div:nth-child(2n) { border-inline-end: 0; }
 .title-block div:nth-last-child(-n+2) { border-bottom: 0; }
@@ -153,21 +108,10 @@ body[data-world="web"] {
 .form .row { display: flex; flex-wrap: wrap; gap: var(--s-4); }
 
 @media (max-width: 900px) {
-  .hero .wrap, .contact { grid-template-columns: 1fr; }
+  .hero .wrap, .sheet, .contact { grid-template-columns: 1fr; }
   .hero .wrap { gap: var(--s-6); padding-top: var(--s-4); }
   .scene { order: -1; max-width: 26rem; margin-inline: auto; }
-
-  /* small screens: the wheel becomes a swipeable strip, projects stack */
-  .works { height: auto; margin-block: var(--s-12); }
-  .works-stage { position: static; height: auto; overflow: visible; display: flex; flex-direction: column; gap: var(--s-6); }
-  .wheel, [dir="ltr"] .wheel { position: static; width: auto; height: auto; transform: none; display: flex; gap: var(--s-4); overflow-x: auto; scroll-snap-type: x mandatory; padding: var(--s-2) var(--s-6) var(--s-4); }
-  .dial, .pointer { display: none; }
-  .card { position: static; transform: none; flex: 0 0 78%; scroll-snap-align: center; opacity: 1; }
-  [dir="ltr"] .card img, [dir="ltr"] .card .bar { transform: none; }
-  .works-info { width: 100%; }
-  .js .project:not(.is-active) { display: block; }
-  .project + .project { margin-top: var(--s-12); }
-  .works-hint { display: none; }
+  .sheet .drawing { border-inline-end: 0; border-bottom: 2px solid var(--chalk); padding: var(--s-4); }
   .spec { grid-template-columns: 1fr; gap: var(--s-3); }
   .contact { padding: var(--s-6); }
 }
