@@ -1,0 +1,117 @@
+/* Websites world: a developer's blueprint. Everything around the avatar is drawn
+   like a construction drawing: chalk lines on blueprint blue, marker yellow for actions. */
+
+body[data-world="web"] {
+  --bp: #123b7a;          /* blueprint */
+  --bp-deep: #0b2a5c;     /* deep blueprint, panels */
+  --chalk: #eef4fc;       /* chalk lines and text */
+  --chalk-dim: #bcd0ee;   /* secondary text */
+  --marker: #ffc940;      /* highlighter: actions, status */
+  --grid: rgba(188, 208, 238, .09);
+  --grid-major: rgba(188, 208, 238, .16);
+
+  --bg: var(--bp); --ink: var(--chalk); --ink-dim: var(--chalk-dim);
+  --accent: var(--marker); --accent-ink: #1a1405; --rule: rgba(238, 244, 252, .35);
+
+  background-color: var(--bp);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+
+/* ---------- hero ---------- */
+.hero .wrap {
+  display: grid; grid-template-columns: 1fr 1.1fr; align-items: center;
+  gap: var(--s-12); padding-block: var(--s-12) var(--s-16);
+}
+.hero h1 { font-size: var(--t-3xl); font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
+.hero p { font-size: var(--t-md); color: var(--ink-dim); margin-top: var(--s-6); max-width: 34ch; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: var(--s-4); margin-top: var(--s-8); }
+.scene { position: relative; }
+.scene img { width: 100%; image-rendering: pixelated; }
+.scene figcaption { margin-top: var(--s-3); font-size: var(--t-sm); color: var(--ink-dim); text-align: center; }
+
+/* ---------- section headings ---------- */
+.section { padding-block: var(--s-16); }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-6); flex-wrap: wrap; margin-bottom: var(--s-8); }
+.section-head h2 { font-size: var(--t-2xl); }
+.section-head p { color: var(--ink-dim); }
+
+/* ---------- project sheets: each project drawn as a blueprint sheet ---------- */
+.sheets { display: grid; gap: var(--s-12); }
+.sheet {
+  border: 2px solid var(--chalk);
+  background: rgba(11, 42, 92, .55);
+  display: grid; grid-template-columns: 1.35fr 1fr;
+}
+.sheet .drawing { padding: var(--s-8); border-inline-end: 2px solid var(--chalk); }
+.dimension {
+  display: flex; align-items: center; gap: var(--s-2);
+  font-size: var(--t-sm); color: var(--chalk-dim); margin-bottom: var(--s-3);
+}
+.dimension::before, .dimension::after { content: ""; flex: 1; height: 1px; background: var(--chalk-dim); }
+.browser { border: 2px solid var(--chalk); background: var(--bp-deep); }
+.browser .bar { display: flex; gap: 6px; padding: 8px 10px; border-bottom: 2px solid var(--chalk); }
+.browser .bar i { width: 8px; height: 8px; background: var(--chalk); opacity: .6; }
+.browser .bar i:first-child { background: var(--marker); opacity: 1; }
+.browser img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+
+.sheet .notes { display: flex; flex-direction: column; }
+.sheet .notes .body { padding: var(--s-8); flex: 1; }
+.sheet h3 { font-size: var(--t-xl); }
+.sheet .body p { margin-top: var(--s-4); color: var(--ink-dim); }
+.sheet .body p strong { color: var(--ink); font-weight: 500; }
+.sheet .links { display: flex; flex-wrap: wrap; gap: var(--s-4); margin-top: var(--s-6); }
+
+/* architectural title block: real facts about the project */
+.title-block { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--chalk); margin: 0; }
+.title-block div { padding: var(--s-3) var(--s-4); border-inline-end: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.title-block div:nth-child(2n) { border-inline-end: 0; }
+.title-block div:nth-last-child(-n+2) { border-bottom: 0; }
+.title-block dt { font-size: var(--t-sm); color: var(--chalk-dim); }
+.title-block dd { margin: 0; font-weight: 500; }
+.status { display: inline-flex; align-items: center; gap: var(--s-2); }
+.status::before { content: ""; width: 10px; height: 10px; background: var(--chalk); }
+.status.live::before { background: #5fe0a0; }
+.status.building::before {
+  background: repeating-linear-gradient(45deg, var(--marker) 0 3px, #1a1405 3px 6px);
+}
+
+/* ---------- services: a spec table, not cards ---------- */
+.specs { border-top: 2px solid var(--chalk); }
+.spec {
+  display: grid; grid-template-columns: 14rem 1fr auto; gap: var(--s-8); align-items: start;
+  padding-block: var(--s-8); border-bottom: 1px solid var(--rule);
+}
+.spec h3 { font-size: var(--t-lg); }
+.spec p { color: var(--ink-dim); }
+.spec ul { margin: var(--s-3) 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); font-size: var(--t-sm); }
+.spec li { display: flex; align-items: center; gap: var(--s-2); }
+.spec li::before { content: ""; width: 6px; height: 6px; background: var(--marker); }
+
+/* ---------- contact ---------- */
+.contact { border: 2px solid var(--chalk); background: var(--bp-deep); padding: var(--s-12); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-12); }
+.contact h2 { font-size: var(--t-2xl); }
+.contact > div > p { color: var(--ink-dim); margin-top: var(--s-4); }
+.contact .actions { margin-top: var(--s-8); display: flex; flex-wrap: wrap; gap: var(--s-4); }
+.form { display: grid; gap: var(--s-4); }
+.form label { display: grid; gap: var(--s-1); font-size: var(--t-sm); color: var(--chalk-dim); }
+.form input, .form select, .form textarea {
+  font: inherit; font-size: var(--t-base); color: var(--ink);
+  background: var(--bp); border: 2px solid var(--rule); padding: var(--s-3) var(--s-4); border-radius: 0;
+}
+.form input:focus, .form select:focus, .form textarea:focus { border-color: var(--marker); outline: none; }
+.form textarea { min-height: 7rem; resize: vertical; }
+.form .row { display: flex; flex-wrap: wrap; gap: var(--s-4); }
+
+@media (max-width: 900px) {
+  .hero .wrap, .sheet, .contact { grid-template-columns: 1fr; }
+  .hero .wrap { gap: var(--s-6); padding-top: var(--s-4); }
+  .scene { order: -1; max-width: 26rem; margin-inline: auto; }
+  .sheet .drawing { border-inline-end: 0; border-bottom: 2px solid var(--chalk); padding: var(--s-4); }
+  .spec { grid-template-columns: 1fr; gap: var(--s-3); }
+  .contact { padding: var(--s-6); }
+}

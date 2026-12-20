@@ -1,0 +1,27 @@
+// Shared site script: WhatsApp links and the contact form's WhatsApp button.
+// Set the number once here, international format, digits only (e.g. 2010xxxxxxxx).
+const WHATSAPP = "";
+
+const waUrl = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+
+if (WHATSAPP) {
+  document.querySelectorAll("[data-wa]").forEach((a) => {
+    a.href = waUrl(a.dataset.wa);
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+}
+
+document.querySelectorAll("[data-wa-form]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const form = btn.closest("form");
+    if (!form.reportValidity()) return;
+    const f = new FormData(form);
+    const isAr = document.documentElement.lang === "ar";
+    const text = isAr
+      ? `مرحبًا توفيق، أنا ${f.get("name")}.\nنوع الموقع: ${f.get("type")}\n${f.get("message")}`
+      : `Hi Tawfik, I'm ${f.get("name")}.\nProject type: ${f.get("type")}\n${f.get("message")}`;
+    if (WHATSAPP) window.open(waUrl(text), "_blank", "noopener");
+    else alert("WhatsApp number not set yet (assets/js/site.js).");
+  });
+});
