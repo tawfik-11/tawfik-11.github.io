@@ -6,17 +6,17 @@ Contact: WhatsApp +201220868670, email tawfiknassar31@gmail.com. He works with c
 
 ## Worlds (Arabic)
 
-- [Home: pick a world](https://tawfik-11.github.io/tawfiq-portfolio/): who Tawfik is, the three worlds, and a contact form.
-- [Websites](https://tawfik-11.github.io/tawfiq-portfolio/web/): landing pages, company sites, online stores and dashboards he designed and coded.
-- [AI agents](https://tawfik-11.github.io/tawfiq-portfolio/agents/): agents that read data from any source, compare it, update systems and write content, with a preview and a check at every step.
-- [AI videos and images](https://tawfik-11.github.io/tawfiq-portfolio/visuals/): brand identities, social posts, ads, short films, reels and posters made with AI, including a "digital you" service built from a client's real photos.
+- [Home: pick a world](https://tawfik-11.github.io/): who Tawfik is, the three worlds, and a contact form.
+- [Websites](https://tawfik-11.github.io/web/): landing pages, company sites, online stores and dashboards he designed and coded.
+- [AI agents](https://tawfik-11.github.io/agents/): agents that read data from any source, compare it, update systems and write content, with a preview and a check at every step.
+- [AI videos and images](https://tawfik-11.github.io/visuals/): brand identities, social posts, ads, short films, reels and posters made with AI, including a "digital you" service built from a client's real photos.
 
 ## Worlds (English)
 
-- [Home](https://tawfik-11.github.io/tawfiq-portfolio/en/)
-- [Websites](https://tawfik-11.github.io/tawfiq-portfolio/en/web/)
-- [AI agents](https://tawfik-11.github.io/tawfiq-portfolio/en/agents/)
-- [AI videos and images](https://tawfik-11.github.io/tawfiq-portfolio/en/visuals/)
+- [Home](https://tawfik-11.github.io/en/)
+- [Websites](https://tawfik-11.github.io/en/web/)
+- [AI agents](https://tawfik-11.github.io/en/agents/)
+- [AI videos and images](https://tawfik-11.github.io/en/visuals/)
 
 ## Notes
 

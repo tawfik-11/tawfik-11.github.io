@@ -42,6 +42,7 @@ a { color: inherit; }
 h1, h2, h3 { line-height: 1.25; margin: 0; font-weight: 600; text-wrap: balance; }
 p { margin: 0; max-width: var(--measure); text-wrap: pretty; }
 
+[hidden] { display: none !important; } /* e.g. the CV links until the file is added */
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .skip { position: absolute; inset-inline-start: var(--s-4); top: -4rem; background: var(--accent); color: var(--accent-ink); padding: var(--s-2) var(--s-4); z-index: 10; }
 .skip:focus { top: var(--s-4); }
