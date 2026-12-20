@@ -19,7 +19,7 @@ document.querySelectorAll("[data-wa-form]").forEach((btn) => {
     const f = new FormData(form);
     const isAr = document.documentElement.lang === "ar";
     const text = isAr
-      ? `مرحبًا توفيق، أنا ${f.get("name")}.\nنوع الموقع: ${f.get("type")}\n${f.get("message")}`
+      ? `مرحبًا توفيق، أنا ${f.get("name")}.\nنوع المشروع: ${f.get("type")}\n${f.get("message")}`
       : `Hi Tawfik, I'm ${f.get("name")}.\nProject type: ${f.get("type")}\n${f.get("message")}`;
     if (WHATSAPP) window.open(waUrl(text), "_blank", "noopener");
     else alert("WhatsApp number not set yet (assets/js/site.js).");
