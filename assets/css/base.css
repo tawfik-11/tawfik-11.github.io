@@ -93,8 +93,13 @@ p { margin: 0; max-width: var(--measure); text-wrap: pretty; }
 @media (max-width: 720px) {
   :root { --t-3xl: 2.75rem; --t-2xl: 2.25rem; --t-xl: 1.75rem; }
   .site-header .wrap { gap: var(--s-3) var(--s-6); }
-  .site-header nav { order: 3; width: 100%; overflow-x: auto; }
-  .worlds a { white-space: nowrap; }
+  .site-header nav { order: 3; width: 100%; }
+  .worlds { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .worlds a { white-space: nowrap; justify-content: center; padding-inline: var(--s-1); font-size: 0.8125rem; }
+  .worlds .full { display: none; }
+}
+@media (min-width: 721px) {
+  .worlds .short { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

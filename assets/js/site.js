@@ -22,6 +22,7 @@ document.querySelectorAll(".works").forEach((sec) => {
   const step = 22; // keep in step with --step in web.css
   const wide = matchMedia("(min-width: 901px)");
   let target = 0, current = 0, active = -1, ticking = false;
+  let shownKey = projects.find((p) => p.classList.contains("is-active"))?.dataset.project;
 
   const setActive = (i) => {
     if (i === active) return;
@@ -29,11 +30,11 @@ document.querySelectorAll(".works").forEach((sec) => {
     active = i;
     cards.forEach((c, k) => c.classList.toggle("is-active", k === i));
     const key = cards[i].dataset.project;
-    const from = projects.find((p) => p.classList.contains("is-active"));
+    if (key === shownKey) return;
+    shownKey = key;
     const to = projects.find((p) => p.dataset.project === key);
-    if (from === to) return;
     // a world script may animate the change (see web.js); otherwise just swap
-    if (from && window.projectSwap) window.projectSwap(from, to, dir);
+    if (window.projectSwap) window.projectSwap(to, dir);
     else projects.forEach((p) => p.classList.toggle("is-active", p === to));
   };
 

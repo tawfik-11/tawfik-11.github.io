@@ -32,10 +32,13 @@
   const end = rtl ? "left center" : "right center";
   let tl;
 
-  window.projectSwap = (from, to, dir) => {
+  window.projectSwap = (to, dir) => {
+    // finish any running swap first, so "from" is what is really on screen
+    if (tl) { tl.progress(1).kill(); tl = null; }
+    const from = box.querySelector(".project.is-active");
+    if (!from || from === to) { if (!from) to.classList.add("is-active"); return; }
     const swap = () => { from.classList.remove("is-active"); to.classList.add("is-active"); };
     if (reduce.matches || !wide.matches) { swap(); return; }
-    if (tl) tl.progress(1).kill();
 
     const words = to.querySelectorAll("h3 .w > span");
     const paras = to.querySelectorAll("p");
