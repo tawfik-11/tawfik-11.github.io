@@ -24,6 +24,9 @@ body[data-world="home"] {
   width: 10rem; height: 10rem; border-radius: 50%; object-fit: cover; margin-top: var(--s-6);
   padding: 4px; background: conic-gradient(#3b7bdc 0 33.3%, #a98bff 0 66.6%, #ffb547 0 100%);
 }
+/* CV download right under the photo */
+.intro-home .cv { display: flex; width: fit-content; margin-top: var(--s-4); }
+.intro-home .cv small { font-size: var(--t-sm); font-weight: 400; opacity: .7; }
 @media (max-width: 720px) { .intro-home .portrait { width: 8rem; height: 8rem; } }
 
 /* ---------- the hallway ---------- */
