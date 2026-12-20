@@ -117,3 +117,29 @@ body[data-world="agents"] {
   .readouts div + div { border-inline-start: 0; border-top: 1px solid var(--rule); }
   .readouts dd { font-size: var(--t-lg); }
 }
+
+/* ---------- performance of the last run: same table in every project ---------- */
+.perf { border-top: 1px solid var(--rule); padding: var(--s-8); }
+.perf h4 { font-size: var(--t-md); font-weight: 600; margin: 0 0 var(--s-4); }
+.perf table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.perf th, .perf td { text-align: start; padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--rule); vertical-align: top; }
+.perf thead th { font-size: var(--t-sm); font-weight: 400; color: var(--ink-dim); border-bottom: 2px solid var(--violet); padding-top: 0; }
+.perf tbody th { font-weight: 600; color: var(--violet); white-space: nowrap; }
+.perf td { color: var(--ink); }
+.perf td small { color: var(--ink-dim); font-size: var(--t-sm); white-space: nowrap; }
+.perf-note { margin-top: var(--s-4); font-size: var(--t-sm); color: var(--ink-dim); max-width: none; }
+
+@media (max-width: 900px) {
+  .perf { padding: var(--s-6) var(--s-4); }
+}
+/* on phones each agent becomes a small block: name, what it did, then time and cost side by side */
+@media (max-width: 600px) {
+  .perf thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .perf tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-1) var(--s-4); padding: var(--s-4) 0; border-bottom: 1px solid var(--rule); }
+  .perf th, .perf td { padding: 0; border: 0; }
+  .perf tbody th { grid-column: 1 / -1; }
+  .perf td:nth-of-type(1) { grid-column: 1 / -1; color: var(--ink-dim); }
+  .perf td:nth-of-type(2)::before { content: "الوقت: "; color: var(--ink-dim); font-size: var(--t-sm); }
+  .perf td:nth-of-type(3)::before { content: "التكلفة: "; color: var(--ink-dim); font-size: var(--t-sm); }
+  .perf td small { display: block; }
+}
