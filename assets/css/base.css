@@ -111,8 +111,12 @@ p { margin: 0; max-width: var(--measure); text-wrap: pretty; }
 .hero p { font-size: var(--t-md); color: var(--ink-dim); margin-top: var(--s-6); max-width: 34ch; }
 .hero .actions { display: flex; flex-wrap: wrap; gap: var(--s-4); margin-top: var(--s-8); }
 .scene { position: relative; margin: 0; }
-.scene img { width: 100%; image-rendering: pixelated; }
-.scene > svg { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; } /* pixel scenes are inline so every phone browser draws them */
+.scene img { display: block; width: 100%; height: auto; }
+/* small cards floating around the hero avatar; each world places and colours its own */
+.scene .float-card { position: absolute; width: 18%; padding: 6px; border-radius: 12px; box-shadow: 0 10px 24px rgba(0, 0, 0, .22); animation: float-card 5s ease-in-out infinite; }
+.scene .float-card svg { display: block; width: 100%; height: auto; }
+.scene .float-card:nth-of-type(2) { animation-delay: -2.5s; }
+@keyframes float-card { 50% { translate: 0 -10px; } }
 
 .section { padding-block: var(--s-16); }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-6); flex-wrap: wrap; margin-bottom: var(--s-8); }

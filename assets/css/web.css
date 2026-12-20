@@ -67,3 +67,9 @@ body[data-world="web"] {
   .sheet { grid-template-columns: 1fr; }
   .sheet .drawing { border-inline-end: 0; border-bottom: 2px solid var(--chalk); padding: var(--s-4); }
 }
+/* ---------- the low poly hero avatar and its two floating cards (code, phone layout) ---------- */
+/* placed by physical sides on purpose: they sit on empty parts of the picture, which doesn't flip with the language */
+[data-world="web"] .scene img { border: 2px solid var(--chalk-dim); }
+[data-world="web"] .scene .float-card { background: var(--chalk); border-radius: 0; }
+[data-world="web"] .scene .float-card.code { right: 3%; top: 4%; rotate: 6deg; }
+[data-world="web"] .scene .float-card.phone { left: 3%; bottom: 6%; rotate: -7deg; }

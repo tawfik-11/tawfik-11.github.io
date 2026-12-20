@@ -147,3 +147,10 @@ body[data-world="agents"] {
   :lang(en) .perf td:nth-of-type(3)::before { content: "Cost: "; }
   .perf td small { display: block; }
 }
+
+/* ---------- the low poly hero avatar and its two floating cards (done, waits for a person) ---------- */
+/* placed by physical sides on purpose: they sit on empty parts of the picture, which doesn't flip with the language */
+[data-world="agents"] .scene img { border-radius: 14px; }
+[data-world="agents"] .scene .float-card { background: var(--lavender); }
+[data-world="agents"] .scene .float-card.done { right: 4%; top: 5%; rotate: 7deg; }
+[data-world="agents"] .scene .float-card.wait { left: 38%; top: 8%; rotate: -6deg; }

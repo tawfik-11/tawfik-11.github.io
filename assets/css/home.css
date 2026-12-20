@@ -57,7 +57,8 @@ body[data-world="home"] {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
   transition: transform .7s var(--ease);
 }
-.door[data-to="web"] .frame img, .door[data-to="agents"] .frame img { image-rendering: pixelated; transform-origin: 100% 55%; transform: scale(1.7); }
+.door[data-to="web"] .frame img { transform-origin: 74% 28%; transform: scale(1.7); }
+.door[data-to="agents"] .frame img { transform-origin: 80% 38%; transform: scale(1.7); } /* the face sits in the door gap */
 .door[data-to="visuals"] .frame img { transform-origin: 20% 40%; transform: scale(1.41); } /* the face sits in the door gap */
 .door:hover .frame img, .door:focus-visible .frame img, .door.opening .frame img { transform: scale(1); }
 /* the image and video cards of the Visuals room: hidden behind the ajar door, they come forward as it opens */
@@ -69,6 +70,8 @@ body[data-world="home"] {
 .door .door-card svg { display: block; width: 100%; height: auto; }
 .door .door-card.photo { left: 9%; top: 15%; rotate: -8deg; }
 .door .door-card.video { right: 7%; top: 63%; rotate: 7deg; }
+.door .door-card.code, .door .door-card.done { right: 8%; top: 14%; rotate: 6deg; }
+.door .door-card.phone, .door .door-card.wait { left: 8%; top: 74%; rotate: -7deg; }
 .door:hover .door-card, .door:focus-visible .door-card, .door.opening .door-card { opacity: 1; scale: 1; transition-delay: .2s; }
 
 /* the door leaf, hinged on the left edge and left ajar, so each avatar (on the right of its scene) shows through the gap */
