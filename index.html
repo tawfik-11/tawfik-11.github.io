@@ -91,13 +91,32 @@
 
     <section class="section" id="talk" aria-labelledby="talk-title">
       <div class="wrap">
-        <div class="talk">
+        <div class="contact">
           <div>
             <h2 id="talk-title">عندك فكرة ومش عارف تبدأ منين؟</h2>
             <p>اكتب لي ما تحتاجه، وسأقول لك أي عالم يناسبه وكيف نبدأ.</p>
             <p class="direct">أو راسلني مباشرة: <a href="mailto:tawfiknassar31@gmail.com" dir="ltr">tawfiknassar31@gmail.com</a></p>
           </div>
-          <a class="btn" href="#talk" data-wa="مرحبًا توفيق، عندي فكرة وأريد أن أعرف كيف نبدأ">كلّمني على واتساب</a>
+          <form class="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="company">
+            <input type="hidden" name="form-name" value="contact">
+            <input type="hidden" name="world" value="home">
+            <p class="visually-hidden"><label>لا تملأ هذا الحقل <input name="company" tabindex="-1" autocomplete="off"></label></p>
+            <label>اسمك <input name="name" autocomplete="name" required></label>
+            <label>ما تحتاجه
+              <select name="type">
+                <option>موقع</option>
+                <option>وكيل ذكاء اصطناعي</option>
+                <option>صور أو فيديوهات بالذكاء الاصطناعي</option>
+                <option>لست متأكدًا بعد</option>
+              </select>
+            </label>
+            <label>بريدك الإلكتروني (للرد بالإيميل) <input name="email" type="email" autocomplete="email" dir="ltr"></label>
+            <label>ما الفكرة؟ <textarea name="message" required></textarea></label>
+            <div class="row">
+              <button class="btn" type="button" data-wa-form>أرسل عبر واتساب</button>
+              <button class="btn ghost" type="submit">أرسل بالإيميل</button>
+            </div>
+          </form>
         </div>
       </div>
     </section>

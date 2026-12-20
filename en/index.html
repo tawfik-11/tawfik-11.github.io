@@ -91,13 +91,32 @@
 
     <section class="section" id="talk" aria-labelledby="talk-title">
       <div class="wrap">
-        <div class="talk">
+        <div class="contact">
           <div>
             <h2 id="talk-title">Have an idea but not sure where to start?</h2>
             <p>Tell me what you need, and I'll tell you which world fits it and how we start.</p>
             <p class="direct">Or email me directly: <a href="mailto:tawfiknassar31@gmail.com">tawfiknassar31@gmail.com</a></p>
           </div>
-          <a class="btn" href="#talk" data-wa="Hi Tawfik, I have an idea and want to know how to start">Message me on WhatsApp</a>
+          <form class="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="company">
+            <input type="hidden" name="form-name" value="contact">
+            <input type="hidden" name="world" value="home">
+            <p class="visually-hidden"><label>Leave this field empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+            <label>Your name <input name="name" autocomplete="name" required></label>
+            <label>What you need
+              <select name="type">
+                <option>A website</option>
+                <option>An AI agent</option>
+                <option>AI images or videos</option>
+                <option>Not sure yet</option>
+              </select>
+            </label>
+            <label>Your email (for an email reply) <input name="email" type="email" autocomplete="email"></label>
+            <label>What's the idea? <textarea name="message" required></textarea></label>
+            <div class="row">
+              <button class="btn" type="button" data-wa-form>Send on WhatsApp</button>
+              <button class="btn ghost" type="submit">Send by email</button>
+            </div>
+          </form>
         </div>
       </div>
     </section>

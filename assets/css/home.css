@@ -10,6 +10,7 @@ body[data-world="home"] {
 
   --bg: var(--graphite); --ink: var(--bone); --ink-dim: var(--bone-dim);
   --accent: var(--bone); --accent-ink: var(--graphite); --rule: rgba(242, 240, 235, .16);
+  --line: rgba(242, 240, 235, .22); --panel: var(--wall); --field: var(--graphite);
 
   background: linear-gradient(var(--wall), var(--graphite) 70%);
   min-height: 100vh;
@@ -72,10 +73,9 @@ body[data-world="home"] {
 .door[data-to="visuals"] { --room: #faf5ee; --leaf: #131b2b; --trim: #ffb547; }
 
 
-/* ---------- one line to talk ---------- */
-.talk { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-6); border-top: 1px solid var(--rule); padding-top: var(--s-8); }
-.talk h2 { font-size: var(--t-xl); }
-.talk p { color: var(--ink-dim); margin-top: var(--s-2); }
+/* ---------- contact form after the three doors ---------- */
+/* a thin bar in the three worlds' colours across the top, like the ring around the photo */
+[data-world="home"] .contact { background: linear-gradient(90deg, #3b7bdc 0 33.3%, #a98bff 0 66.6%, #ffb547 0) top / 100% 4px no-repeat, var(--panel); }
 
 /* ---------- colour shift between worlds (home.js) ---------- */
 .shift { position: fixed; inset: 0; z-index: 50; background: var(--shift, #000); clip-path: circle(0 at var(--x, 50%) var(--y, 50%)); pointer-events: none; }
