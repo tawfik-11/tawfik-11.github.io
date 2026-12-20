@@ -1,0 +1,83 @@
+/* Home: a neutral graphite hallway with three doors left ajar.
+   Each door is painted in its world's colours and shows that world's scene through the gap.
+   Clicking a door floods the screen with that world's colour, then the world opens. */
+
+body[data-world="home"] {
+  --graphite: #18181d;
+  --wall: #202026;
+  --bone: #f2f0eb;
+  --bone-dim: #a9a8b0;
+
+  --bg: var(--graphite); --ink: var(--bone); --ink-dim: var(--bone-dim);
+  --accent: var(--bone); --accent-ink: var(--graphite); --rule: rgba(242, 240, 235, .16);
+
+  background: linear-gradient(var(--wall), var(--graphite) 70%);
+  min-height: 100vh;
+}
+
+.intro-home { padding-block: var(--s-12) var(--s-8); }
+.intro-home h1 { font-size: var(--t-3xl); font-weight: 700; letter-spacing: -0.01em; }
+.intro-home .role { font-size: var(--t-md); color: var(--bone); margin-top: var(--s-2); }
+.intro-home p:not(.role) { color: var(--ink-dim); margin-top: var(--s-4); max-width: 46ch; }
+
+/* ---------- the hallway ---------- */
+.hall { padding-bottom: var(--s-16); }
+.doors { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-8); position: relative; }
+/* the floor line the doors stand on */
+.doors::after { content: ""; position: absolute; inset-inline: calc(-1 * var(--s-6)); bottom: 7.5rem; height: 1px; background: var(--rule); pointer-events: none; }
+
+.door { display: block; text-decoration: none; color: var(--ink); }
+.door .frame {
+  position: relative; display: block; aspect-ratio: 3 / 3.8; overflow: hidden;
+  background: var(--room); border: 6px solid var(--trim); perspective: 1400px;
+}
+.door .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.door[data-to="web"] .frame img, .door[data-to="agents"] .frame img { image-rendering: pixelated; }
+.door[data-to="web"] .frame img { object-position: 100% 40%; }
+.door[data-to="agents"] .frame img { object-position: 100% 40%; }
+.door[data-to="visuals"] .frame img { object-position: 62% 40%; }
+/* the door leaf, hinged on the left edge and left ajar, so each avatar (on the right of its scene) shows through the gap */
+.door .leaf {
+  position: absolute; inset: 0; display: block; background: var(--leaf);
+  transform-origin: left center; transform: rotateY(-60deg);
+  transition: transform .7s var(--ease);
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .18);
+}
+.door .leaf::before { /* panels */
+  content: ""; position: absolute; inset: 12% 14% 52%; border: 2px solid rgba(0, 0, 0, .16);
+}
+.door .leaf::after { /* handle */
+  content: ""; position: absolute; right: 12%; top: 52%; width: .6rem; height: 1.8rem; background: var(--trim); border-radius: 2px;
+}
+.door:hover .leaf, .door:focus-visible .leaf { transform: rotateY(-84deg); }
+
+.door .label { display: grid; gap: var(--s-1); padding-top: var(--s-4); min-height: 7.5rem; }
+.door .label h2 { font-size: var(--t-lg); display: flex; align-items: center; gap: var(--s-2); }
+.door .label h2::before { content: ""; width: 12px; height: 12px; background: var(--trim); flex: none; }
+.door .label p { color: var(--ink-dim); font-size: var(--t-sm); }
+.door .label .count { color: var(--ink); font-weight: 500; }
+.door:focus-visible { outline: 3px solid var(--trim); outline-offset: 6px; }
+
+.door[data-to="web"]     { --room: #123b7a; --leaf: #0b2a5c; --trim: #ffc940; }
+.door[data-to="agents"]  { --room: #1a1433; --leaf: #2a2150; --trim: #a98bff; }
+.door[data-to="visuals"] { --room: #faf5ee; --leaf: #131b2b; --trim: #ffb547; }
+
+
+/* ---------- one line to talk ---------- */
+.talk { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-6); border-top: 1px solid var(--rule); padding-top: var(--s-8); }
+.talk h2 { font-size: var(--t-xl); }
+.talk p { color: var(--ink-dim); margin-top: var(--s-2); }
+
+/* ---------- colour shift between worlds (home.js) ---------- */
+.shift { position: fixed; inset: 0; z-index: 50; background: var(--shift, #000); clip-path: circle(0 at var(--x, 50%) var(--y, 50%)); pointer-events: none; }
+.shift.go { transition: clip-path .55s cubic-bezier(.7, 0, .3, 1); clip-path: circle(150% at var(--x, 50%) var(--y, 50%)); }
+.door.opening .leaf { transform: rotateY(-89deg); }
+
+@media (max-width: 900px) {
+  .doors { grid-template-columns: 1fr; gap: var(--s-6); }
+  .doors::after { display: none; }
+  .door { display: grid; grid-template-columns: 9rem 1fr; gap: var(--s-4); align-items: center; }
+  .door .frame { aspect-ratio: 3 / 4; border-width: 4px; }
+  .door .label { padding-top: 0; min-height: 0; }
+}
+@media (max-width: 380px) { .door { grid-template-columns: 7.5rem 1fr; } }
