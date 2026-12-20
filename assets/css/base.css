@@ -64,6 +64,10 @@ p { margin: 0; max-width: var(--measure); text-wrap: pretty; }
 .worlds a:hover { color: var(--ink); }
 .header-end { display: flex; align-items: center; gap: var(--s-4); font-size: var(--t-sm); }
 .lang { text-decoration: none; padding: var(--s-1) var(--s-2); border: 1px solid var(--rule); }
+/* contact icons in the header: always in view at the top */
+.reach-icons { display: flex; gap: var(--s-1); list-style: none; margin: 0; padding: 0; }
+.reach-icons a { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; color: var(--ink); border: 1px solid var(--rule); transition: color .2s, background-color .2s, border-color .2s; }
+.reach-icons a:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
 /* ---------- buttons with stepped "pixel" corners ---------- */
 .btn {
@@ -91,7 +95,9 @@ p { margin: 0; max-width: var(--measure); text-wrap: pretty; }
 .site-footer a { text-decoration: none; }
 .site-footer a:hover { color: var(--ink); }
 .site-footer .reach { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); }
-.direct a { color: var(--ink); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.site-footer .reach a { display: inline-flex; align-items: center; gap: var(--s-2); }
+.site-footer .reach svg { width: 18px; height: 18px; flex: none; }
+.direct a { color: inherit; font-weight: 600; text-underline-offset: 3px; overflow-wrap: anywhere; }
 
 /* ---------- shared sections; each world skins them with --line, --panel, --field ---------- */
 .hero .wrap {
@@ -149,6 +155,13 @@ p { margin: 0; max-width: var(--measure); text-wrap: pretty; }
   :root { --t-3xl: 2.75rem; --t-2xl: 2.25rem; --t-xl: 1.75rem; }
   .site-header .wrap { gap: var(--s-3) var(--s-6); }
   .site-header nav { order: 3; width: 100%; }
+  .site-header .wrap { column-gap: var(--s-3); }
+  .brand { font-size: 1.0625rem; }
+  .header-end { gap: 6px; }
+  .header-end .to-contact { display: none; }   /* the icons cover it on phones */
+  .reach-icons { gap: 2px; }
+  .reach-icons a { width: 2rem; height: 2rem; }
+  .reach-icons svg { width: 18px; height: 18px; }
   .worlds { display: grid; grid-template-columns: repeat(3, 1fr); }
   .worlds a { white-space: nowrap; justify-content: center; padding-inline: var(--s-1); font-size: 0.8125rem; }
   .worlds .full { display: none; }

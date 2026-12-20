@@ -123,3 +123,7 @@ html[lang="en"] body[data-world="visuals"] { --font: "Nunito Sans", system-ui, s
 .follow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); margin-top: var(--s-4); font-weight: 700; }
 .follow a { font-weight: 600; text-decoration: none; padding: var(--s-1) var(--s-4); border: 1.5px solid var(--navy); border-radius: 999px; }
 .follow a:hover { background: var(--navy); color: var(--off); }
+
+/* round contact icons, like the brand's pill buttons */
+[data-world="visuals"] .reach-icons a, [data-world="visuals"] .lang { border-radius: 999px; }
+[data-world="visuals"] .reach-icons a { border-color: var(--rule); }
