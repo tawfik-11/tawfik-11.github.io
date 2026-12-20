@@ -99,3 +99,12 @@ body[data-world="visuals"] {
 }
 .reel .sound[aria-pressed="true"] { background: var(--off); }
 .reel figcaption { font-size: var(--t-sm); color: var(--ink-dim); margin-top: var(--s-2); }
+
+/* ---------- the films: a row of vertical reels ---------- */
+.piece-lead { color: var(--ink-dim); max-width: 64ch; margin-top: var(--s-4); }
+.reels { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-6) var(--s-4); perspective: 1200px; }
+.reel video { aspect-ratio: 9 / 16; object-fit: cover; }
+.reel figcaption { line-height: 1.6; }
+.reel figcaption strong { display: block; color: var(--ink); font-size: var(--t-base); }
+.reel .dur { display: block; font-size: .8125rem; }
+@media (max-width: 900px) { .reels { grid-template-columns: repeat(2, 1fr); } }

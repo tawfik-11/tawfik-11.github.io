@@ -6,27 +6,59 @@
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- 3. videos: muted autoplay in view, sound on request (works without GSAP) ---------- */
-  document.querySelectorAll(".reel").forEach((reel) => {
+  /* ---------- 3. videos: one plays at a time, muted, while on screen; sound on request ----------
+     Only one video plays so a row of reels doesn't download all at once (works without GSAP). */
+  const reels = [...document.querySelectorAll(".reel")].filter((r) => r.querySelector("video"));
+  const visible = new Set();
+  let active = null;
+  const label = (r) => {
+    const v = r.querySelector("video"), b = r.querySelector(".sound");
+    if (!b) return;
+    b.setAttribute("aria-pressed", String(!v.muted));
+    b.textContent = v.muted ? b.dataset.on : b.dataset.off;
+  };
+  const activate = (reel) => {
+    reels.forEach((r) => {
+      if (r === reel) return;
+      const v = r.querySelector("video");
+      v.pause(); v.muted = true; label(r);
+    });
+    active = reel;
+    if (reel) reel.querySelector("video").play().catch(() => {});
+  };
+  // the visible reel nearest the middle of the screen plays
+  const pick = () => {
+    if (active && visible.has(active)) return;
+    const mid = innerHeight / 2;
+    let best = null, dist = Infinity;
+    visible.forEach((r) => {
+      const b = r.getBoundingClientRect(), d = Math.abs(b.top + b.height / 2 - mid);
+      if (d < dist) { dist = d; best = r; }
+    });
+    activate(best);
+  };
+  reels.forEach((reel) => {
     const video = reel.querySelector("video");
     const btn = reel.querySelector(".sound");
-    if (!video) return;
     video.muted = true;
-    if (!reduce) {
-      new IntersectionObserver(([e]) => {
-        if (e.isIntersecting) video.play().catch(() => {});
-        else video.pause();
-      }, { threshold: 0.5 }).observe(video);
-    }
+    if (!reduce) reel.addEventListener("mouseenter", () => activate(reel));
     if (btn) {
       btn.addEventListener("click", () => {
+        if (active !== reel || video.paused) activate(reel);
         video.muted = !video.muted;
         if (!video.muted) video.play().catch(() => {});
-        btn.setAttribute("aria-pressed", String(!video.muted));
-        btn.textContent = video.muted ? btn.dataset.on : btn.dataset.off;
+        label(reel);
       });
     }
   });
+  if (!reduce && reels.length) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { const r = e.target.closest(".reel"); e.isIntersecting ? visible.add(r) : visible.delete(r); });
+      if (active && !visible.has(active)) { const v = active.querySelector("video"); v.pause(); v.muted = true; label(active); active = null; }
+      pick();
+    }, { threshold: 0.6 });
+    reels.forEach((r) => io.observe(r.querySelector("video")));
+  }
 
   if (reduce || !window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
@@ -57,9 +89,8 @@
     scrollTrigger: { trigger, start: "top 85%", toggleActions: "play none none none" },
   });
   document.querySelectorAll(".piece").forEach((piece) => {
-    const shot = piece.querySelector(".shot, .reel");
+    const shot = piece.querySelector(".shot");
     if (shot) tilt(shot, shot);
-    const posts = piece.querySelectorAll(".posts li");
-    if (posts.length) tilt(posts, piece.querySelector(".posts"), 0.1);
+    piece.querySelectorAll(".posts, .reels").forEach((list) => tilt(list.children, list, 0.1));
   });
 })();
