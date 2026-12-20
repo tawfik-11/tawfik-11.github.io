@@ -20,15 +20,24 @@ body[data-world="home"] {
 .intro-home h1 { font-size: var(--t-3xl); font-weight: 700; letter-spacing: -0.01em; }
 .intro-home .role { font-size: var(--t-md); color: var(--bone); margin-top: var(--s-2); }
 .intro-home p:not(.role) { color: var(--ink-dim); margin-top: var(--s-4); max-width: 46ch; }
-/* his real photo under the name and title: round, with a thin ring in the three worlds' colours */
+/* his real photo: round, with a thin ring in the three worlds' colours.
+   Laptops: two columns, the text on the start side and the photo large on the other, filling the empty half.
+   Phones: one column, a small photo between the title and the CV button. */
 .intro-home .portrait {
-  width: 10rem; height: 10rem; border-radius: 50%; object-fit: cover; margin-top: var(--s-6);
+  width: 8rem; height: 8rem; border-radius: 50%; object-fit: cover; margin-top: var(--s-6);
   padding: 4px; background: conic-gradient(#3b7bdc 0 33.3%, #a98bff 0 66.6%, #ffb547 0 100%);
 }
-/* CV download right under the photo */
 .intro-home .cv { display: flex; width: fit-content; margin-top: var(--s-4); }
 .intro-home .cv small { font-size: var(--t-sm); font-weight: 400; opacity: .7; }
-@media (max-width: 720px) { .intro-home .portrait { width: 8rem; height: 8rem; } }
+@media (min-width: 721px) {
+  .intro-home .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-12); align-items: center; }
+  .intro-home .wrap > * { grid-column: 1; }
+  .intro-home .portrait {
+    grid-column: 2; grid-row: 1 / span 4; justify-self: end; align-self: center;
+    width: clamp(14rem, 24vw, 21rem); height: auto; aspect-ratio: 1; margin-top: 0; padding: 6px;
+  }
+  .intro-home .cv { margin-top: var(--s-6); }
+}
 
 /* ---------- the hallway ---------- */
 .hall { padding-bottom: var(--s-16); }
