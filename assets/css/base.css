@@ -97,6 +97,8 @@ p { margin: 0; max-width: var(--measure); text-wrap: pretty; }
   gap: var(--s-12); padding-block: var(--s-12) var(--s-16);
 }
 .hero h1 { font-size: var(--t-3xl); font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
+/* English words run longer than Arabic: a step smaller keeps the headline to about four lines */
+:lang(en) .hero h1 { font-size: clamp(2.5rem, 4.4vw, 3.75rem); }
 .hero p { font-size: var(--t-md); color: var(--ink-dim); margin-top: var(--s-6); max-width: 34ch; }
 .hero .actions { display: flex; flex-wrap: wrap; gap: var(--s-4); margin-top: var(--s-8); }
 .scene { position: relative; margin: 0; }
@@ -125,7 +127,7 @@ p { margin: 0; max-width: var(--measure); text-wrap: pretty; }
 .contact > div > p { color: var(--ink-dim); margin-top: var(--s-4); }
 .form { display: grid; gap: var(--s-4); }
 .form label { display: grid; gap: var(--s-1); font-size: var(--t-sm); color: var(--ink-dim); }
-.form input, .form select, .form textarea {
+.form input, .form select, .form textarea { min-width: 0; max-width: 100%;
   font: inherit; font-size: var(--t-base); color: var(--ink);
   background: var(--field); border: 2px solid var(--rule); padding: var(--s-3) var(--s-4); border-radius: 0;
 }
@@ -134,7 +136,7 @@ p { margin: 0; max-width: var(--measure); text-wrap: pretty; }
 .form .row { display: flex; flex-wrap: wrap; gap: var(--s-4); }
 
 @media (max-width: 900px) {
-  .hero .wrap, .contact { grid-template-columns: 1fr; }
+  .hero .wrap, .contact { grid-template-columns: minmax(0, 1fr); }
   .hero .wrap { gap: var(--s-6); padding-top: var(--s-4); }
   .scene { order: -1; max-width: 26rem; margin-inline: auto; }
   .spec { grid-template-columns: 1fr; gap: var(--s-3); }

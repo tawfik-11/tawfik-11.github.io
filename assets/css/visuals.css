@@ -1,6 +1,6 @@
 /* AI Videos & Images world: Tawfik's own brand, With Tawfik.
    Brand book: 60% off-white, 30% navy, 10% warm orange; text on orange is navy, never white.
-   Cairo for Arabic. Rounded cards and pill buttons, like the brand's social designs. */
+   Cairo for Arabic, Nunito Sans for English. Rounded cards and pill buttons, like the brand's social designs. */
 
 body[data-world="visuals"] {
   --navy: #131B2B;
@@ -18,6 +18,8 @@ body[data-world="visuals"] {
 
   background-color: var(--off);
 }
+/* English pages use the brand's Latin typeface */
+html[lang="en"] body[data-world="visuals"] { --font: "Nunito Sans", system-ui, sans-serif; }
 
 /* pill buttons instead of the pixel corners */
 [data-world="visuals"] .btn { clip-path: none; border-radius: 999px; padding-inline: var(--s-8); font-weight: 700; }

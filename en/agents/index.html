@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Agents | Tawfik Nassar</title>
+  <meta name="description" content="I build AI agents that take over repetitive work: they read data from any source, compare it, update your systems and write content, with a preview and a check at every step. See Tawfik Nassar's agent projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/agents.css">
+</head>
+<body data-world="agents">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">Tawfik Nassar</a>
+      <nav aria-label="Worlds">
+        <ul class="worlds">
+          <li><a href="../web/" style="--swatch:#ffc940">Websites</a></li>
+          <li><a href="./" aria-current="page" style="--swatch:#a98bff">AI Agents</a></li>
+          <li><a href="../visuals/" style="--swatch:#e9e4da">Videos &amp; Images</a></li>
+        </ul>
+      </nav>
+      <div class="header-end">
+        <a href="#contact">Contact</a>
+        <a class="lang" href="../../agents/" hreflang="ar" lang="ar">عربي</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>I build AI agents that take over repetitive work</h1>
+          <p>Agents that read data from any source, compare it, update your systems and write content, and never change anything before they are sure of it.</p>
+          <div class="actions">
+            <a class="btn" href="#contact" data-wa="I want an AI agent">Request your agent on WhatsApp</a>
+            <a class="btn ghost" href="#work">See the projects</a>
+          </div>
+        </div>
+        <figure class="scene">
+          <img src="../../assets/img/agents-scene.svg" width="640" height="480" alt="Tawfik drawn in pixel art at his desk at night, with four robot agents checking boxes on a conveyor belt">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="work-title">Projects</h2>
+          <p class="team-intro">The start: agents for <a href="https://www.mobiliacleopatra.com/" target="_blank" rel="noopener">Mobilia Cleopatra</a>, a furniture store in the US. Each supplier has a team of four agents, and every supplier runs from one dashboard I built, called Hub.</p>
+        </div>
+
+        <h3 class="belt-title">Each team of four agents works in order</h3>
+        <ol class="belt">
+          <li class="station">
+            <span class="num" aria-hidden="true">1</span>
+            <h3>Comparison</h3>
+            <p>Reads the supplier's whole catalogue and the store's products, matches every product by its SKU, then writes an Excel report of every difference in stock or price.</p>
+            <span class="mode read">Read only</span>
+          </li>
+          <li class="station">
+            <span class="num" aria-hidden="true">2</span>
+            <h3>Stock</h3>
+            <p>Makes the store's stock status match the supplier, hides discontinued products or ones out of stock with no arrival date, then shows them again when they are back.</p>
+            <span class="mode">Changes, then checks</span>
+          </li>
+          <li class="station">
+            <span class="num" aria-hidden="true">3</span>
+            <h3>Prices</h3>
+            <p>Applies the store's pricing rule to every product: the regular price is twice the supplier's price and the sale price one and a half times, rounded up to the dollar.</p>
+            <span class="mode">Changes, then checks</span>
+          </li>
+          <li class="station">
+            <span class="num" aria-hidden="true">4</span>
+            <h3>Entry</h3>
+            <p>Creates the missing products: title, description and SEO text written with AI, matching square images, and simple, variable or grouped products.</p>
+            <span class="mode person">Publishes after your approval</span>
+          </li>
+        </ol>
+
+        <div class="reports">
+          <article class="report">
+            <header class="report-head">
+              <h3>ACME</h3>
+              <span class="how">Reads from the supplier's API</span>
+            </header>
+            <dl class="readouts">
+              <div><dt>Supplier products</dt><dd>3,931</dd></div>
+              <div><dt>On the store</dt><dd>1,790</dd></div>
+              <div><dt>Candidates to add</dt><dd>2,148</dd></div>
+            </dl>
+            <div class="report-body">
+              <div>
+                <p>The agents read ACME's products from its API and compare them with the store, product by product. For products out of stock, the agent asks for their arrival date: the product stays visible if it has one and is hidden if it doesn't.</p>
+                <dl class="facts">
+                  <div><dt>Status</dt><dd><span class="status">Running</span></dd></div>
+                  <div><dt>Year</dt><dd>2026</dd></div>
+                  <div><dt>Agents</dt><dd>4</dd></div>
+                  <div><dt>Runs from</dt><dd>Hub dashboard</dd></div>
+                </dl>
+              </div>
+              <div>
+                <figure class="window">
+                  <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                  <img src="../../assets/img/projects/hub-acme.webp" width="1280" height="560" loading="lazy" alt="ACME screen in the Hub dashboard: stock mismatch 44, price mismatch 0, products only at ACME 2,148, only at Mobilia 207">
+                  <figcaption>The supplier's screen in Hub with the latest comparison numbers</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="perf">
+              <h4>Performance in the latest run</h4>
+              <table>
+                <thead><tr><th scope="col">Agent</th><th scope="col">What it did</th><th scope="col">Time</th><th scope="col">Cost</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Comparison</th><td>Compared 3,931 products</td><td>8 min</td><td>Free</td></tr>
+                  <tr><th scope="row">Stock</th><td>Updated 389 products</td><td>38 min <small>(6 s per product)</small></td><td>Free</td></tr>
+                  <tr><th scope="row">Prices</th><td>Updated 372 prices</td><td>66 min <small>(11 s per product)</small></td><td>Free</td></tr>
+                  <tr><th scope="row">Entry</th><td>Created 35 products with 100 images</td><td>43 min <small>(73 s per product)</small></td><td>$0.78 <small>($0.02 per product)</small></td></tr>
+                </tbody>
+              </table>
+              <p class="perf-note">From the agents' own reports (December 2026). The Entry cost is an estimate of OpenAI usage at published prices; the other three agents don't use AI.</p>
+            </div>
+          </article>
+
+          <article class="report">
+            <header class="report-head">
+              <h3>Coaster</h3>
+              <span class="how">Reads the supplier's site page by page</span>
+            </header>
+            <dl class="readouts">
+              <div><dt>Supplier products</dt><dd>4,447</dd></div>
+              <div><dt>On the store</dt><dd>1,205</dd></div>
+              <div><dt>Candidates to add</dt><dd>2,446</dd></div>
+            </dl>
+            <div class="report-body">
+              <div>
+                <p>Coaster has no API, so the agent signs in to its site with the store's account and reads the catalogue page by page. It opens the page of any unclear product to make sure, and understands the site's special cases such as offer prices and products coming soon.</p>
+                <dl class="facts">
+                  <div><dt>Status</dt><dd><span class="status">Running</span></dd></div>
+                  <div><dt>Year</dt><dd>2026</dd></div>
+                  <div><dt>Agents</dt><dd>4</dd></div>
+                  <div><dt>Runs from</dt><dd>Hub dashboard</dd></div>
+                </dl>
+              </div>
+              <div>
+                <figure class="window">
+                  <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                  <img src="../../assets/img/projects/hub-coaster.webp" width="1280" height="560" loading="lazy" alt="Coaster screen in the Hub dashboard: stock mismatch 126, price mismatch 1, products only at Coaster 2,446, only at Mobilia 47">
+                  <figcaption>The supplier's screen in Hub with the latest comparison numbers</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="perf">
+              <h4>Performance in the latest run</h4>
+              <table>
+                <thead><tr><th scope="col">Agent</th><th scope="col">What it did</th><th scope="col">Time</th><th scope="col">Cost</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Comparison</th><td>Compared 4,447 products</td><td>40 min</td><td>Free</td></tr>
+                  <tr><th scope="row">Stock</th><td>Updated 125 products</td><td>15 min <small>(7 s per product)</small></td><td>Free</td></tr>
+                  <tr><th scope="row">Prices</th><td>Updated 422 prices</td><td>68 min <small>(10 s per product)</small></td><td>Free</td></tr>
+                  <tr><th scope="row">Entry</th><td>Created 49 products with 615 images</td><td>117 min <small>(143 s per product)</small></td><td>$2.16 <small>($0.04 per product)</small></td></tr>
+                </tbody>
+              </table>
+              <p class="perf-note">From the agents' own reports (December 2026). The Entry cost is an estimate of OpenAI usage at published prices; the other three agents don't use AI.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="method" aria-labelledby="method-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="method-title">How I build any agent</h2>
+          <p class="team-intro">Whatever the agent is and whatever it works on, it keeps the same rules.</p>
+        </div>
+        <ul class="rules">
+          <li><span><strong>Preview and backup:</strong> it shows what it will change and saves the old values before any edit.</span></li>
+          <li><span><strong>Checks after every step:</strong> it reads the result back and stops at the first result it can't confirm.</span></li>
+          <li><span><strong>You decide:</strong> anything people will see waits for your review and approval.</span></li>
+          <li><span><strong>What you protect stays untouched:</strong> the data you mark is left as it is.</span></li>
+          <li><span><strong>Known cost:</strong> a limit for every run, and a report of the time and cost.</span></li>
+          <li><span><strong>Respects every system it connects to:</strong> it keeps to its schedules and limits, and stops at once if a request is refused.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="services-title">What I build for you</h2>
+          <p>The price depends on the size of the work. Ask for a quote and I'll reply with a clear plan and cost.</p>
+        </div>
+        <div class="specs">
+          <div class="spec">
+            <h3>System connections and data sync</h3>
+            <div>
+              <p>Agents that move data between your systems and your suppliers or any outside source and keep it up to date, through an API or by reading websites.</p>
+              <ul><li>Thousands of records in every run</li><li>Clear Excel reports</li><li>A preview before any change</li></ul>
+            </div>
+            <a class="btn" href="#contact" data-wa="I want an agent for system connections and data sync">Request a quote</a>
+          </div>
+          <div class="spec">
+            <h3>AI content</h3>
+            <div>
+              <p>Text and images written and processed by your rules: product descriptions, SEO text and matching images, which you review before publishing.</p>
+              <ul><li>In your brand's voice</li><li>Review before publishing</li><li>The cost of every item in a report</li></ul>
+            </div>
+            <a class="btn" href="#contact" data-wa="I want an agent that writes content with AI">Request a quote</a>
+          </div>
+          <div class="spec">
+            <h3>A dashboard for your agents</h3>
+            <div>
+              <p>One screen where your team runs the agents, reviews reports and approves changes, however many agents you add.</p>
+              <ul><li>No code commands</li><li>A log of every run</li><li>Permissions for each user</li></ul>
+            </div>
+            <a class="btn" href="#contact" data-wa="I want a dashboard for my agents">Request a quote</a>
+          </div>
+          <div class="spec">
+            <h3>An agent for your repetitive work</h3>
+            <div>
+              <p>A task your team repeats every day: reports, follow-ups, data entry or the same replies? I turn it into an agent that works by your rules.</p>
+            </div>
+            <a class="btn" href="#contact" data-wa="I want an agent for a repetitive task">Request a quote</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <h2 id="contact-title">Have work that repeats every day?</h2>
+            <p>Tell me what your team does by hand now, and I'll suggest how an agent can take it over.</p>
+          </div>
+          <form class="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="company">
+            <input type="hidden" name="form-name" value="contact">
+            <input type="hidden" name="world" value="agents">
+            <p class="visually-hidden"><label>Leave this field empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+            <label>Your name <input name="name" autocomplete="name" required></label>
+            <label>What you need
+              <select name="type">
+                <option>System connections and data sync</option>
+                <option>AI content</option>
+                <option>A dashboard for agents</option>
+                <option>An agent for repetitive work</option>
+                <option>Something else</option>
+              </select>
+            </label>
+            <label>Your email (for an email reply) <input name="email" type="email" autocomplete="email"></label>
+            <label>What work do you want to automate? <textarea name="message" required></textarea></label>
+            <div class="row">
+              <button class="btn" type="button" data-wa-form>Send on WhatsApp</button>
+              <button class="btn ghost" type="submit">Send by email</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Tawfik Nassar</span>
+      <nav aria-label="Worlds">
+        <a href="../web/">Websites</a>
+        <a href="./">AI Agents</a>
+        <a href="../visuals/">Videos &amp; Images</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/site.js" defer></script>
+</body>
+</html>
