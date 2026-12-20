@@ -1,6 +1,6 @@
 // Shared site script: WhatsApp links and the contact form's WhatsApp button.
 // Set the number once here, international format, digits only (e.g. 2010xxxxxxxx).
-const WHATSAPP = "";
+const WHATSAPP = "201220868670";
 
 const waUrl = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 

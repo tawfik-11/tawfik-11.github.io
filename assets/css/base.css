@@ -90,6 +90,8 @@ p { margin: 0; max-width: var(--measure); text-wrap: pretty; }
 .site-footer nav { display: flex; gap: var(--s-6); }
 .site-footer a { text-decoration: none; }
 .site-footer a:hover { color: var(--ink); }
+.site-footer .reach { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); }
+.direct a { color: var(--ink); text-underline-offset: 3px; overflow-wrap: anywhere; }
 
 /* ---------- shared sections; each world skins them with --line, --panel, --field ---------- */
 .hero .wrap {
