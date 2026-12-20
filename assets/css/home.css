@@ -45,7 +45,7 @@ body[data-world="home"] {
 .door[data-to="web"] .frame img, .door[data-to="agents"] .frame img { image-rendering: pixelated; }
 .door[data-to="web"] .frame img { object-position: 100% 40%; }
 .door[data-to="agents"] .frame img { object-position: 100% 40%; }
-.door[data-to="visuals"] .frame img { object-position: 62% 40%; }
+.door[data-to="visuals"] .frame img { object-position: 62% 30%; transform: scale(1.4); transform-origin: 0 35%; } /* push the face into the door gap */
 /* the door leaf, hinged on the left edge and left ajar, so each avatar (on the right of its scene) shows through the gap */
 .door .leaf {
   position: absolute; inset: 0; display: block; background: var(--leaf);
