@@ -19,7 +19,7 @@
   if (h1) hero.from(h1, { clipPath: hiddenFromStart, duration: 1.1, ease: "power3.inOut" });
   hero.from(".hero h1 ~ p, .hero .actions", { opacity: 0, y: 16, duration: 0.6, ease: "power2.out", stagger: 0.1 }, "-=0.45");
   // pixel art: snaps in in hard steps, not a smooth fade
-  hero.from(".hero .scene img", { opacity: 0, scale: 0.92, duration: 0.6, ease: "steps(5)" }, 0.2);
+  hero.from(".hero .scene > *", { opacity: 0, scale: 0.92, duration: 0.6, ease: "steps(5)" }, 0.2);
 
   /* ---------- 2. project sheets ---------- */
   document.querySelectorAll(".sheet").forEach((sheet) => {

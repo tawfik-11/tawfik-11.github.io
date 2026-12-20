@@ -20,7 +20,7 @@
     gsap.timeline({ delay: 0.15 })
       .from(h1.querySelectorAll(".word"), { opacity: 0, duration: 0.35, ease: "steps(3)", stagger: 0.12 })
       .from(".hero h1 ~ p, .hero .actions", { opacity: 0, y: 14, duration: 0.6, ease: "power2.out", stagger: 0.1 }, "-=0.2")
-      .from(".hero .scene img", { opacity: 0, y: 20, duration: 0.8, ease: "steps(6)" }, 0.1);
+      .from(".hero .scene > *", { opacity: 0, y: 20, duration: 0.8, ease: "steps(6)" }, 0.1);
   }
 
   /* ---------- 2. the belt ---------- */
