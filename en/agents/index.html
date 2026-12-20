@@ -262,8 +262,7 @@
             <p>Tell me what your team does by hand now, and I'll suggest how an agent can take it over.</p>
             <p class="direct">Or email me directly: <a href="mailto:tawfiknassar31@gmail.com">tawfiknassar31@gmail.com</a></p>
           </div>
-          <form class="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="company">
-            <input type="hidden" name="form-name" value="contact">
+          <form class="form" name="contact" action="mailto:tawfiknassar31@gmail.com" method="post" enctype="text/plain">
             <input type="hidden" name="world" value="agents">
             <p class="visually-hidden"><label>Leave this field empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
             <label>Your name <input name="name" autocomplete="name" required></label>
