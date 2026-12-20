@@ -1,0 +1,83 @@
+/* AI Videos & Images world: Tawfik's own brand, With Tawfik.
+   Brand book: 60% off-white, 30% navy, 10% warm orange; text on orange is navy, never white.
+   Cairo for Arabic. Rounded cards and pill buttons, like the brand's social designs. */
+
+body[data-world="visuals"] {
+  --navy: #131B2B;
+  --navy-2: #1E2A40;
+  --orange: #FFB547;
+  --off: #FAF5EE;
+  --white: #FFFFFF;
+  --slate: #4A5468;       /* secondary text on off-white (7.4:1) */
+
+  --font: "Cairo", system-ui, sans-serif;
+  --bg: var(--off); --ink: var(--navy); --ink-dim: var(--slate);
+  --accent: var(--orange); --accent-ink: var(--navy); --rule: rgba(19, 27, 43, .14);
+  --line: var(--navy); --panel: var(--white); --field: var(--white);
+  --radius: 16px;
+
+  background-color: var(--off);
+}
+
+/* pill buttons instead of the pixel corners */
+[data-world="visuals"] .btn { clip-path: none; border-radius: 999px; padding-inline: var(--s-8); font-weight: 700; }
+[data-world="visuals"] .scene img { image-rendering: auto; }
+[data-world="visuals"] .hero h1 { font-size: clamp(2.25rem, 4.6vw, 3.75rem); font-weight: 800; line-height: 1.25; }
+[data-world="visuals"] .section-head h2, [data-world="visuals"] .contact h2 { font-weight: 800; }
+
+/* the brand's orange bar above every section title */
+[data-world="visuals"] .section-head h2::before {
+  content: ""; display: block; width: 3rem; height: .5rem; border-radius: 999px;
+  background: var(--orange); margin-bottom: var(--s-4);
+}
+.intro { color: var(--ink-dim); max-width: 56ch; }
+
+/* ---------- a piece of work: title, what it is, the visuals ---------- */
+.piece { background: var(--white); border-radius: var(--radius); padding: var(--s-8); box-shadow: 0 1px 0 var(--rule); }
+.piece + .piece { margin-top: var(--s-8); }
+.piece-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-2) var(--s-6); }
+.piece-head h3 { font-size: var(--t-xl); font-weight: 800; }
+.tag { background: var(--orange); color: var(--navy); font-weight: 700; font-size: var(--t-sm); padding: var(--s-1) var(--s-4); border-radius: 999px; }
+.piece-body { display: grid; grid-template-columns: 1fr 2fr; gap: var(--s-8); margin-top: var(--s-6); align-items: start; }
+.piece-body > div > p { color: var(--ink-dim); }
+
+.facts { display: grid; grid-template-columns: auto 1fr; gap: var(--s-2) var(--s-4); margin: var(--s-6) 0 0; font-size: var(--t-sm); }
+.facts dt { color: var(--ink-dim); }
+.facts dd { margin: 0; font-weight: 600; }
+
+.swatches { display: flex; gap: var(--s-2); margin-top: var(--s-6); list-style: none; padding: 0; }
+.swatches li { flex: var(--w) 1 0; height: 2.75rem; border-radius: 10px; background: var(--c); box-shadow: inset 0 0 0 1px var(--rule);
+  display: flex; align-items: end; padding: var(--s-1) var(--s-2); font-size: .75rem; font-weight: 700; color: var(--fg, var(--navy)); }
+
+.shot { margin: 0; }
+.shot img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px var(--rule); }
+.shot figcaption { font-size: var(--t-sm); color: var(--ink-dim); margin-top: var(--s-2); }
+
+.posts { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-4); margin: var(--s-6) 0 0; padding: 0; list-style: none; }
+.posts img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px var(--rule); }
+.posts-title { font-size: var(--t-md); font-weight: 700; margin-top: var(--s-8); }
+
+/* ---------- method: rules with a small orange facet ---------- */
+.rules { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6) var(--s-12); }
+.rules li { display: grid; grid-template-columns: auto 1fr; gap: var(--s-3); align-items: start; }
+.rules li::before { content: ""; width: .875rem; height: .875rem; margin-top: .45rem; background: var(--orange); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+[dir="rtl"] .rules li::before { clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+.rules strong { display: block; font-size: var(--t-md); }
+.rules span span { color: var(--ink-dim); }
+
+/* navy contact block: the brand's 30% */
+[data-world="visuals"] .contact { border: 0; border-radius: var(--radius); background: var(--navy); color: var(--off); }
+[data-world="visuals"] .contact > div > p { color: #C9CEDA; }
+[data-world="visuals"] .contact .form label { color: #C9CEDA; }
+[data-world="visuals"] .form input, [data-world="visuals"] .form select, [data-world="visuals"] .form textarea { border-radius: 12px; border-color: transparent; }
+[data-world="visuals"] .form input:focus, [data-world="visuals"] .form select:focus, [data-world="visuals"] .form textarea:focus { border-color: var(--orange); }
+[data-world="visuals"] .contact .btn.ghost { --fg: var(--off); box-shadow: inset 0 0 0 2px var(--off); }
+[data-world="visuals"] .contact :focus-visible { outline-color: var(--orange); }
+
+@media (max-width: 900px) {
+  .piece { padding: var(--s-6) var(--s-4); }
+  .piece-body { grid-template-columns: 1fr; }
+  .posts { grid-template-columns: repeat(2, 1fr); }
+  .rules { grid-template-columns: 1fr; }
+  [data-world="visuals"] .contact { padding: var(--s-8) var(--s-4); }
+}
