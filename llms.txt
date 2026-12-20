@@ -1,0 +1,24 @@
+# Tawfik Nassar (توفيق نصار)
+
+> Tawfik Nassar is an AI Builder & Creator based in Egypt. He builds websites, AI agents that take over repetitive work, and AI-made videos and images. The portfolio is in Arabic and English and is split into three worlds, one per service.
+
+Contact: WhatsApp +201220868670, email tawfiknassar31@gmail.com. He works with clients in Arabic and English.
+
+## Worlds (Arabic)
+
+- [Home: pick a world](https://tawfik-11.github.io/tawfiq-portfolio/): who Tawfik is, the three worlds, and a contact form.
+- [Websites](https://tawfik-11.github.io/tawfiq-portfolio/web/): landing pages, company sites, online stores and dashboards he designed and coded.
+- [AI agents](https://tawfik-11.github.io/tawfiq-portfolio/agents/): agents that read data from any source, compare it, update systems and write content, with a preview and a check at every step.
+- [AI videos and images](https://tawfik-11.github.io/tawfiq-portfolio/visuals/): brand identities, social posts, ads, short films, reels and posters made with AI, including a "digital you" service built from a client's real photos.
+
+## Worlds (English)
+
+- [Home](https://tawfik-11.github.io/tawfiq-portfolio/en/)
+- [Websites](https://tawfik-11.github.io/tawfiq-portfolio/en/web/)
+- [AI agents](https://tawfik-11.github.io/tawfiq-portfolio/en/agents/)
+- [AI videos and images](https://tawfik-11.github.io/tawfiq-portfolio/en/visuals/)
+
+## Notes
+
+- Work in the videos and images world is labelled as either made with real people or fully AI-generated.
+- Prices are quoted per project. The fastest way to ask is the WhatsApp button on any page.
