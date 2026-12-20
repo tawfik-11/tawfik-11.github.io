@@ -108,3 +108,10 @@ body[data-world="visuals"] {
 .reel figcaption strong { display: block; color: var(--ink); font-size: var(--t-base); }
 .reel .dur { display: block; font-size: .8125rem; }
 @media (max-width: 900px) { .reels { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- posters: a tall film poster beside square-ish social posters ---------- */
+.posters { grid-template-columns: 1.2fr 1fr 1fr; align-items: start; }
+@media (max-width: 900px) {
+  .posters { grid-template-columns: 1fr 1fr; }
+  .posters li:first-child { grid-column: 1 / -1; }
+}
