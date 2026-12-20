@@ -25,10 +25,16 @@ document.querySelectorAll(".works").forEach((sec) => {
 
   const setActive = (i) => {
     if (i === active) return;
+    const dir = i - active;
     active = i;
     cards.forEach((c, k) => c.classList.toggle("is-active", k === i));
     const key = cards[i].dataset.project;
-    projects.forEach((p) => p.classList.toggle("is-active", p.dataset.project === key));
+    const from = projects.find((p) => p.classList.contains("is-active"));
+    const to = projects.find((p) => p.dataset.project === key);
+    if (from === to) return;
+    // a world script may animate the change (see web.js); otherwise just swap
+    if (from && window.projectSwap) window.projectSwap(from, to, dir);
+    else projects.forEach((p) => p.classList.toggle("is-active", p === to));
   };
 
   const frame = () => {

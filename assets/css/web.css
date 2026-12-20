@@ -104,6 +104,11 @@ body[data-world="web"] {
 .js .project:not(.is-active) { display: none; }
 .js .project.is-active { animation: swap .35s var(--ease); }
 @keyframes swap { from { opacity: 0; transform: translateY(8px); } }
+.has-gsap .project.is-active { animation: none; }
+.project-box { position: relative; }
+.project h3 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-block: .08em; }
+.project h3 .w > span { display: inline-block; }
+.wipe { position: absolute; inset: -.75rem -1rem; background: var(--marker); transform: scaleX(0); pointer-events: none; z-index: 1; }
 .works-hint { margin-top: var(--s-8); font-size: var(--t-sm); color: var(--ink-dim); }
 
 /* architectural title block: real facts about the project */
