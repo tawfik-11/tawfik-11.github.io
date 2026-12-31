@@ -1,0 +1,7 @@
+/*! (c) Tawfik Nassar. All rights reserved. */
+(()=>{const r="201220868670",s=t=>`https://wa.me/${r}?text=${encodeURIComponent(t)}`;r&&document.querySelectorAll("[data-wa]").forEach(t=>{t.href=s(t.dataset.wa),t.target="_blank",t.rel="noopener"});document.querySelectorAll("[data-wa-form]").forEach(t=>{t.addEventListener("click",()=>{const o=t.closest("form");if(!o.reportValidity())return;const e=new FormData(o),n=document.documentElement.lang==="ar"?`مرحبًا توفيق، أنا ${e.get("name")}.
+نوع المشروع: ${e.get("type")}
+${e.get("message")}`:`Hi Tawfik, I'm ${e.get("name")}.
+Project type: ${e.get("type")}
+${e.get("message")}`;r?window.open(s(n),"_blank","noopener"):alert("WhatsApp number not set yet (assets/js/site.js).")})});const l="tawfiknassar31@gmail.com";document.querySelectorAll("form.form").forEach(t=>{t.addEventListener("submit",o=>{o.preventDefault();const e=new FormData(t);if(e.get("company"))return;const a=document.documentElement.lang==="ar",n=e.get("name")||"",m=a?`طلب من ${n}: ${e.get("type")}`:`Request from ${n}: ${e.get("type")}`,c=a?[`مرحبًا توفيق، أنا ${n}.`,`نوع المشروع: ${e.get("type")}`,"",e.get("message"),"",e.get("email")?`بريدي للرد: ${e.get("email")}`:""]:[`Hi Tawfik, I'm ${n}.`,`Project type: ${e.get("type")}`,"",e.get("message"),"",e.get("email")?`My email for a reply: ${e.get("email")}`:""];location.href=`mailto:${l}?subject=${encodeURIComponent(m)}&body=${encodeURIComponent(c.join(`
+`).trim())}`})});})();

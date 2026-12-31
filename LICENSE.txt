@@ -1,0 +1,27 @@
+Copyright (c) 2026 Tawfik Nassar. All rights reserved.
+
+This website (its code, design, texts, images, videos and CV) is not open
+source. It is public only so that it can be viewed at
+https://tawfik-11.github.io/
+
+Without written permission from Tawfik Nassar, you may not copy, modify,
+republish, sell, or reuse any part of it, in original or changed form.
+
+You may view the site and share links to it.
+
+Third-party libraries and fonts stay under their own licences. Client names,
+logos and brands belong to their owners.
+
+Permission requests: tawfiknassar31@gmail.com
+
+------------------------------------------------------------------------
+
+حقوق النشر (c) 2026 توفيق نصار. جميع الحقوق محفوظة.
+
+هذا الموقع (الكود والتصميم والنصوص والصور والفيديوهات والسيرة الذاتية) ليس
+مفتوح المصدر، وهو متاح للعامة للمشاهدة فقط.
+
+لا يجوز نسخ أي جزء منه أو تعديله أو إعادة نشره أو بيعه أو إعادة استخدامه، كما هو
+أو بعد تغييره، دون إذن كتابي من توفيق نصار.
+
+المكتبات والخطوط الخارجية تتبع رخصها، وأسماء العملاء وشعاراتهم ملك لأصحابها.
